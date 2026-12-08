@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbf8f2">
+  <title>한입 — 나만의 음식 취향 기록</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#home"><span class="brand-mark">ㅎ</span><span>한입<small>MY FOOD JOURNAL</small></span></a>
+    <div class="side-label">나의 공간</div>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <button class="nav-item active" data-page="home"><span>⌂</span> 홈</button>
+      <button class="nav-item" data-page="calendar"><span>▦</span> 음식 캘린더</button>
+      <button class="nav-item" data-page="records"><span>▦</span> 음식 기록 <i id="recordCount">0</i></button>
+      <button class="nav-item" data-page="tiers"><span>✳</span> 나의 티어리스트</button>
+      <button class="nav-item" data-page="places"><span>⌖</span> 주변 맛집</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="profile-dot">J</div><div class="profile-copy"><b>나의 취향 노트</b><small>오늘도 맛있게 기록해요</small></div><button class="icon-button" id="resetBtn" title="샘플 데이터 초기화">↺</button></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div class="mobile-brand">ㅎ <b>한입</b></div><div class="breadcrumb" id="breadcrumb">나의 공간　/　홈</div><div class="top-actions"><span class="today" id="today"></span><button class="avatar">J</button></div></header>
+    <section class="page active" id="page-home">
+      <div class="section-heading home-first-heading"><div><h2>음식 기록하기</h2><p>음식 사진과 이름, 티어, 날짜를 저장할 수 있어요.</p></div><button class="primary-button" id="addFoodTop">＋ 음식 기록하기</button></div>
+      <div class="section-heading recent-heading"><div><h2>최근 기록</h2><p>최근에 저장한 음식 기록입니다.</p></div><button class="text-button" data-go="records">기록 전체 보기 →</button></div>
+      <div class="food-grid" id="recentGrid"></div>
+      <div class="section-heading recommendation-heading"><div><h2>오늘의 메뉴 추천</h2><p id="recommendationReason">기록한 음식의 종류와 티어를 바탕으로 추천합니다.</p></div><button class="text-button" id="refreshRecommendation">↻ 새로고침</button></div>
+      <div class="recommendation-card" id="menuRecommendation" aria-live="polite"></div>
+    </section>
+    <section class="page" id="page-calendar">
+      <div class="page-heading"><div><div class="eyebrow">FOOD CALENDAR</div><h1>음식 캘린더</h1><p>날짜를 선택해 그날 먹은 메뉴를 확인하세요.</p></div></div>
+      <div class="calendar-toolbar"><div class="calendar-month-controls"><button class="calendar-arrow" id="previousMonth" aria-label="이전 달">‹</button><h2 id="calendarMonthTitle"></h2><button class="calendar-arrow" id="nextMonth" aria-label="다음 달">›</button></div><button class="outline-button calendar-today" id="calendarToday">이번 달</button></div>
+      <div class="calendar-card"><div class="calendar-weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div class="calendar-grid" id="calendarGrid"></div></div>
+      <div class="calendar-insights"><section class="calendar-insight-card"><div class="calendar-insight-title"><span class="insight-icon">✦</span><div><b id="monthlyFoodTitle">이번 달 가장 많이 먹은 음식</b><small id="monthlyTopCount">기록을 모으고 있어요</small></div></div><div id="monthlyTopFood" class="monthly-top-food"></div></section>
+        <section class="calendar-growth-card"><div class="growth-mascot" id="growthMascot" aria-hidden="true">🍙</div><div class="growth-copy"><small id="growthLevel">기록 시작 전</small><b id="growthGreeting">첫 음식 기록을 기다리고 있어요!</b><span id="growthProgressText">0일 기록 · 30일 목표</span><div class="growth-progress"><span id="growthProgress"></span></div><div class="growth-milestones"><span>입문가 1일</span><span>탐험가 10일</span><span>미식가 20일</span></div></div></section></div>
+      <section class="calendar-day-detail"><div class="calendar-day-heading"><h2 id="selectedDateTitle">선택한 날짜</h2><span id="selectedDayCount"></span></div><div id="dailyMenuList"></div></section>
+    </section>
+    <section class="page" id="page-records"><div class="page-heading"><div><div class="eyebrow">FOOD DIARY</div><h1>음식 기록</h1><p>나의 맛있는 순간을 모아보세요.</p></div><button class="primary-button" id="addFoodRecords">＋ 새 기록</button></div><div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" placeholder="음식 이름이나 식당 검색"></label><select id="tierFilter" aria-label="티어 필터"><option value="all">전체 등급</option><option>S</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div><div class="food-grid records-grid" id="recordsGrid"></div></section>
+    <section class="page" id="page-tiers"><div class="page-heading"><div><div class="eyebrow">MY TASTE RANKING</div><h1>나의 티어리스트</h1><p>내 입맛에 솔직하게, 좋아하는 순서대로 담아보세요.</p></div><button class="primary-button" id="addFoodTier">＋ 음식 담기</button></div><div class="tier-note"><span>✦</span> 등급은 언제든 바꿀 수 있어요. 음식 카드의 등급 메뉴를 눌러보세요.</div><div class="tier-board" id="tierBoard"></div></section>
+    <section class="page" id="page-places"><div class="page-heading"><div><div class="eyebrow">A GOOD BITE NEAR YOU</div><h1>주변 맛집 찾기</h1><p>먹고 싶은 음식으로 다음 맛있는 곳을 찾아보세요.</p></div></div><div class="place-search"><div class="place-search-icon">⌕</div><input id="placeQuery" value="파스타" aria-label="찾고 싶은 음식"><select id="searchRadius" aria-label="검색 반경"><option value="1000">1km</option><option value="3000">3km</option><option value="5000" selected>5km</option><option value="10000">10km</option><option value="20000">20km</option></select><button class="outline-button" id="requestLocationBtn">⌖ 내 위치</button><button class="primary-button" id="placeSearchBtn">맛집 찾기</button></div><div id="mapNotice" class="map-notice" role="status">지도를 준비하고 있습니다.</div><div class="places-layout"><div class="places-list"><div class="list-title"><b id="placeTitle">주변 식당</b><span id="resultCount">검색 전</span></div><div id="placeResults"></div><div id="placeDetail" class="place-detail" hidden></div></div><div class="map-panel"><div id="kakaoMap" role="application" aria-label="카카오 지도"></div><div id="mapStatus" class="map-status"><b>실제 지도 연결 준비 중</b><span>서버와 Kakao Maps 키 설정이 필요합니다.</span></div></div></div></section>
+      <footer class="app-footer">한입 <span>·</span> 음식 기록 · 티어리스트 · 주변 맛집 <button id="resetFooter">예시 데이터 초기화</button></footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="foodModal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">A MOMENT TO KEEP</div><h2 id="modalTitle">새 음식 기록</h2></div><button class="icon-button close-modal" aria-label="닫기">×</button></div><form id="foodForm"><input type="hidden" id="foodId"><div class="upload-area" id="uploadArea"><input id="photoInput" type="file" accept="image/*" hidden><div class="upload-placeholder"><span>＋</span><b>음식 사진을 추가해 보세요</b><small>사진 선택 또는 촬영 · 선택 사항</small></div><img id="photoPreview" alt="선택한 음식 사진 미리보기" hidden></div><button type="button" class="outline-button full-button" id="analyzeBtn">✦　AI 음식 분석 <small>개발용 모의 분석</small></button><div class="field-row"><label>음식 이름<input id="foodName" placeholder="예: 크림 파스타" required></label><label>음식 종류<input id="foodType" placeholder="예: 양식"></label></div><div class="field-row"><label>나의 티어<select id="foodTier"><option>S</option><option selected>A</option><option>B</option><option>C</option><option>D</option></select></label><label>먹은 날짜<input id="foodDate" type="date"></label></div><label>식당 이름 <span class="optional">선택</span><input id="restaurantName" placeholder="어디에서 먹었나요?"></label><label>한 줄 메모 <span class="optional">선택</span><textarea id="foodMemo" rows="3" placeholder="맛, 분위기, 다시 먹고 싶은 이유"></textarea></label><div class="modal-actions"><button type="button" class="delete-button" id="deleteFoodBtn" hidden>기록 삭제</button><button type="button" class="outline-button close-modal">취소</button><button type="submit" class="primary-button">기록 저장</button></div></form></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
+
